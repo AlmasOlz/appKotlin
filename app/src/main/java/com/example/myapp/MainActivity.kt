@@ -1,31 +1,40 @@
-package com.example.myapp.ui
+package com.example.myapp
 
 import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import com.example.myapp.databinding.ActivityMainBinding // Если используешь ViewBinding
+import com.example.myapp.R
 import com.example.myapp.viewmodel.MainViewModel
 
 class MainActivity : AppCompatActivity() {
 
-    private val viewModel: MainViewModel by viewModels() [cite: 52]
+
+    private val viewModel: MainViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val binding = ActivityMainBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        setContentView(R.layout.activity_main)
 
-        // Подписываемся на изменения состояния [cite: 53]
-        viewModel.state.observe(this) { uiState ->
-            binding.resultText.text = uiState.resultText [cite: 53]
-            binding.errorText.text = uiState.errorText [cite: 53]
+        val amountInput = findViewById<EditText>(R.id.amountInput)
+        val discountInput = findViewById<EditText>(R.id.discountInput)
+        val calcButton = findViewById<Button>(R.id.calcButton)
+        val resultText = findViewById<TextView>(R.id.resultText)
+        val errorText = findViewById<TextView>(R.id.errorText)
+
+        viewModel.state.observe(this) { state ->
+            resultText.text = state.resultText
+            errorText.text = state.errorText
         }
 
-        // Слушатель кнопки [cite: 54]
-        binding.calcButton.setOnClickListener {
-            val amount = binding.amountInput.text.toString()
-            val discount = binding.discountInput.text.toString()
-            viewModel.calculate(amount, discount) [cite: 54]
+
+        calcButton.setOnClickListener {
+            viewModel.calculate(
+                amountInput.text.toString(),
+                discountInput.text.toString()
+            )
         }
     }
 }
